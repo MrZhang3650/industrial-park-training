@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!-- XML映射文件的namespace属性与Mapper接口全限定名保持一致 -->
+<mapper namespace="com.cjxy.day12springboot_mybatis.mapper.StudentMapper">
+
+    <!--前面在获取Mapper接口的参数值时，一直使用的是#{}，其实除了这种方式还有一种是${}
+
+- ${}：本质上是字符串拼接，如果参数类型是字符串或者是时间类型那么需要手动添加单引号
+- '#{}'：本质上是占位符赋值，也被称为预编译，如果参数类型是字符串或者是时间类型那么会自动加单引号-->
+
+
+    <!-- 新增-->
+    <!--
+    - useGeneratedKeys：开启自增主键返回
+  - true：开启返回自增主键
+  - false：关闭返回自增主键，默认值
+- keyProperty：此属性表示将Id返回到传递进来的对象的那个字段，一般我们都填写id字段
+- keyColumn：此属性表示数据库中的那一列是主键，如果主键列在数据库表中是第一列，那么默认可以不写， 通常情况下我们在设计表时主键都是第一列，所以此属性可以不写
+    -->
+    <insert id="insert" useGeneratedKeys="true" keyColumn="id" keyProperty="id" >
+        insert into t_student (name,age,gender,birthday,tel)
+        values (#{name},#{age},#{gender},#{birthday},#{tel})
+    </insert>
+    <!--    修改
+    set标签是在我们进行update操作时使用，可以解决修改条件不确定时引发的问题，通常和if标签搭配使用，它有两个功能
+
+    - 如果set标签中的条件成立，那么会自动加上set关键字
+    - 会自动去掉标签中条件语句中多余的逗号
+    -->
+    <update id="update">
+        update  t_student
+        <set>
+            <if test="name != null and !''.equals(name.trim())">
+                name=#{name},
+            </if>
+            <if test="age != null">
+                age=#{age},
+            </if>
+            <if test="gender != null">
+                gender=#{gender},
+            </if>
+            <if test="birthday != null">
+                birthday=#{birthday},
+            </if>
+            <if test="tel != null and !''.equals(tel.trim())">
+                tel=#{tel},
+            </if>
+
+        </set>
+        where id=#{id}
+    </update>
+    <!-- 删除-->
+    <delete id="delete">
+        delete from t_student where  id =#{id};
+    </delete>
+    <!--
+    - namespace：命名空间，用来标识此SQL映射文件对应是那个Mapper接口，参数值是mapper接口的全限定名
+    - id：映射文件中唯一，是SQL语句的唯一标识，与Mapper接口方法必须保持一致
+    - resultType：此SQL的返回值类型，与Mapper接口方法的返回值类型必须保持一致，如果是List集合类型就是List集合的泛型，而不是集合类型
+    -->
+    <!--XML映射文件中sql语句的id与Mapper接口中的方法名一致，并保持返回类型一致。一个标签对应Mapper接口一个方法-->
+    <!-- 查询所有-->
+    <select id="selectAll" resultType="com.cjxy.day12springboot_mybatis.domain.Student">
+        <include refid="selectAllData"/>
+    </select>
+    <!-- 查询单个-->
+    <select id="getOne"  resultType="com.cjxy.day12springboot_mybatis.domain.Student">
+        <include refid="selectAllData"/> where id=#{id};
+    </select>
+    <!--
+    ## 6、模糊查询
+
+- 模糊查询：通过一个字符或者多个字符去匹配某个字段值，叫做模糊查询
+- concat('','','')：MySql中的拼接函数，可以在值的前后拼接指定值，我们利用这个函数帮助我们拼接前后百分号
+    -->
+    <select id="getStuentByName" resultType="com.cjxy.day12springboot_mybatis.domain.Student">
+        <include refid="selectAllData"/> where name like concat("%",#{name},"%");
+    </select>
+    <select id="getByTableName" resultType="com.cjxy.day12springboot_mybatis.domain.Student">
+        select * from ${tableName}
+    </select>
+    <!-- 动态sql  if标签
+      test :条件是否满足，满足则执行标签中的sql
+     where标签：替代了where关键字，且可以自动去除 前and 或or
+    -->
+    <select id="getStudentByNameAndAge" resultType="com.cjxy.day12springboot_mybatis.domain.Student">
+        <!-- 引用下方sql语句-->
+        <include refid="selectAllData"/>
+        <where>
+            <if test="name!=null and !''.equals(name.trim())">
+                name like concat("%",#{name},"%")
+            </if>
+            <if test="age !=null">
+                and age=#{age}
+            </if>
+        </where>
+    </select>
+    <!--
+    - 将通用的SQL语句抽取到sql块中，然后在需要使用的地方使用include标签进行引入
+    | 标签    | 说明                    | 属性                   |
+| sql     | 用于抽取公共的SQL块     | id：此sql块的唯一名称  |
+| include | 用于引入抽取的公共SQL块 | refid：要引入的SQL块id |
+    -->
+    <sql id="selectAllData">
+        select * from t_student
+    </sql>
+    <!--
+    特殊符号
+
+    - 大于等于 `<![CDATA[ >= ]]>  `
+
+    - 小于等于 `<![CDATA[ <= ]]>`
+    -->
+</mapper>

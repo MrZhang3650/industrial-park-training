@@ -1,0 +1,7 @@
+1.前后端不分离   已经慢慢淘汰掉
+2.前后端分离    - 目前主流的开发模式就是前后端分离模式，在这种模式下前端人员基于**接口文档**开发前端程序。后端人员也基于**接口文档**开发后端程序
+                - 前端项目使用NodeJs进行部署，后端使用Tomcat进行部署
+
+        -  **SpringBoot封装了Spirng，而在Spring中包含了SpringMVC，SpringMVC提供了一个DispatcherServlet类，称之为核心控制器**
+        -  **DispatcherServlet 负责接收页面发送的请求，然后根据执行的规则，将请求再转发给后面的请求处理器Controller，请求处理器处理完请求之后，最终再由DispatcherServlet给浏览器响应数据**
+        -  **DispatcherServlet就是SpringMVC框架中提供的一个核心Servlet，专门帮助我们处理请求**

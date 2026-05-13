@@ -1,0 +1,28 @@
+SET NAMES utf8mb4;
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- ----------------------------
+-- Table structure for t_student
+-- ----------------------------
+DROP TABLE IF EXISTS `t_student`;
+CREATE TABLE `t_student`  (
+  `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键',
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '学员名称',
+  `age` int NULL DEFAULT NULL COMMENT '学员年龄',
+  `gender` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '学员性别',
+  `birthday` date NULL DEFAULT NULL COMMENT '学员生日',
+  `tel` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NULL DEFAULT NULL COMMENT '手机号',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_0900_ai_ci ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of t_student
+-- ----------------------------
+INSERT INTO `t_student` VALUES (1, '朱元璋', 71, '男', '2023-08-14', '18888888888');
+INSERT INTO `t_student` VALUES (2, '朱允炆', 60, '男', '2023-08-16', '17777777777');
+INSERT INTO `t_student` VALUES (3, '朱棣', 65, '男', '2023-08-15', '16666666666');
+INSERT INTO `t_student` VALUES (4, '朱高炽', 48, '男', '2023-08-16', '15555555555');
+INSERT INTO `t_student` VALUES (5, '朱瞻基', 38, '男', '2023-08-17', '14444444444');
+INSERT INTO `t_student` VALUES (6, '朱祁镇', 38, '男', '2023-08-18', '13333333333');
+
+SET FOREIGN_KEY_CHECKS = 1;

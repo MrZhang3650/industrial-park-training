@@ -1,0 +1,11 @@
+spring:
+  #数据库链接信息
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/class7
+    username: root
+    password: root
+#    mybatis运行日志
+mybatis:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
